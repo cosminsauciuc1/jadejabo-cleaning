@@ -1,0 +1,810 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ro"&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Servicii Curățenie Jade&amp;amp;Jabo&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/element_sdk.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/data_sdk.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeIn 0.3s ease-in;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.cart-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: slideIn 0.3s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes slideIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateX(-20px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;@view-transition { navigation: auto; }&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;body class="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="app" class="min-h-full"&gt;&lt;!-- Login Screen --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;div id="loginScreen" class="min-h-full flex items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md"&gt;&lt;!-- Language Selector --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="flex justify-center space-x-4 mb-6"&gt;&lt;button onclick="setLanguage('ro')" id="roFlag" class="language-btn flex items-center space-x-2 px-4 py-2 rounded-lg border-2 border-blue-600 bg-blue-50 transition-all"&gt; &lt;span class="text-2xl"&gt;🇷🇴&lt;/span&gt; &lt;span class="text-sm font-medium text-blue-700"&gt;Română&lt;/span&gt; &lt;/button&gt; &lt;button onclick="setLanguage('de')" id="deFlag" class="language-btn flex items-center space-x-2 px-4 py-2 rounded-lg border-2 border-gray-300 bg-white hover:bg-gray-50 transition-all"&gt; &lt;span class="text-2xl"&gt;🇩🇪&lt;/span&gt; &lt;span class="text-sm font-medium text-gray-600"&gt;Deutsch&lt;/span&gt; &lt;/button&gt; &lt;button onclick="setLanguage('en')" id="enFlag" class="language-btn flex items-center space-x-2 px-4 py-2 rounded-lg border-2 border-gray-300 bg-white hover:bg-gray-50 transition-all"&gt; &lt;span class="text-2xl"&gt;🇺🇸&lt;/span&gt; &lt;span class="text-sm font-medium text-gray-600"&gt;English&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="w-16 h-16 bg-green-800 rounded-full flex items-center justify-center mx-auto mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="appTitle" class="text-2xl font-bold text-gray-800 mb-2"&gt;Jade&amp;amp;Jabo Cleaning Services&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="welcomeMessage" class="text-gray-600"&gt;Bun venit! Vă rugăm să vă autentificați pentru a accesa serviciile de curățenie.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;form id="loginForm" class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;&lt;label for="guestName" class="block text-sm font-medium text-gray-700 mb-2"&gt;Nume Complet&lt;/label&gt; &lt;input type="text" id="guestName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Introduceți numele complet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;&lt;label for="reservationCode" class="block text-sm font-medium text-gray-700 mb-2"&gt;Cod Rezervare&lt;/label&gt; &lt;input type="text" id="reservationCode" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Introduceți codul rezervării"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;button type="submit" id="loginBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200"&gt; Autentificare &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/div&gt;&lt;!-- Main App Screen --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;div id="mainScreen" class="hidden min-h-full"&gt;&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="bg-white shadow-sm border-b"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="max-w-7xl mx-auto px-4 py-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-xl font-bold text-gray-800"&gt;Servicii Curățenie&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="guestWelcome" class="text-sm text-gray-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;&lt;button id="logoutBtn" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-7xl mx-auto px-4 py-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;&lt;!-- Services Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="lg:col-span-2 space-y-6"&gt;&lt;!-- Tacâmuri Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="bg-white rounded-xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/svg&gt; Tacâmuri Suplimentare &lt;span class="text-sm text-green-600 font-normal"&gt;(GRATUIT)&lt;/span&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🍴&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="furculite-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Furculițe&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cutlery', 'furculite', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="furculite-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cutlery', 'furculite', 1)" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🥄&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="linguri-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Linguri&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cutlery', 'linguri', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="linguri-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cutlery', 'linguri', 1)" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🔪&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="cutite-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Cuțite&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cutlery', 'cutite', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="cutite-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cutlery', 'cutite', 1)" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;&lt;!-- Vase de Gătit Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="bg-white rounded-xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;svg class="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/svg&gt; Vase de Gătit &lt;span class="text-sm text-green-600 font-normal"&gt;(GRATUIT)&lt;/span&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 md:grid-cols-3 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🍳&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="tigaie-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Tigaie&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'tigaie', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="tigaie-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'tigaie', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🥘&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="oala-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Oală&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'oala', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="oala-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'oala', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🥣&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="bol_mare-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Bol Mare&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'bol_mare', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="bol_mare-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'bol_mare', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🍜&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="bol_mic-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Bol Mic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'bol_mic', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="bol_mic-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'bol_mic', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🍽️&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="farfurii-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Farfurii&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'farfurii', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="farfurii-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'farfurii', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;☕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="cani-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Căni&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'cani', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="cani-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'cani', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🥤&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="pahare_mari-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Pahare Mari&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'pahare_mari', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="pahare_mari-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'pahare_mari', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-gray-50 rounded-lg p-4 mb-2"&gt;&lt;span class="text-2xl"&gt;🥃&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="pahare_mici-label" class="text-sm font-medium text-gray-700 mb-2"&gt;Pahare Mici&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-center space-x-2"&gt;&lt;button onclick="updateQuantity('cookware', 'pahare_mici', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="pahare_mici-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cookware', 'pahare_mici', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;&lt;!-- Servicii Curățenie Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="bg-white rounded-xl shadow-sm p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/svg&gt; Servicii de Curățenie&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="border border-gray-200 rounded-lg p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex justify-between items-start mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-medium text-gray-800"&gt;Întreținere Anticipată&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-gray-600"&gt;Curățenie înainte de 3 zile (regulament)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg font-bold text-purple-600 mt-1"&gt;30 €&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;div class="flex items-center space-x-2"&gt;&lt;button onclick="updateQuantity('cleaning', 'intretinere', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="intretinere-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cleaning', 'intretinere', 1)" class="w-8 h-8 bg-purple-600 hover:bg-purple-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="border border-gray-200 rounded-lg p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex justify-between items-start mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-medium text-gray-800"&gt;Set Prosoape&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-gray-600"&gt;Set complet prosoape curate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg font-bold text-purple-600 mt-1"&gt;7 €&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;div class="flex items-center space-x-2"&gt;&lt;button onclick="updateQuantity('cleaning', 'prosoape', -1)" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center"&gt;-&lt;/button&gt; &lt;span id="prosoape-qty" class="w-8 text-center font-medium"&gt;0&lt;/span&gt; &lt;button onclick="updateQuantity('cleaning', 'prosoape', 1)" class="w-8 h-8 bg-purple-600 hover:bg-purple-700 text-white rounded-full flex items-center justify-center"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;!-- Cart Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="lg:col-span-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="bg-white rounded-xl shadow-sm p-6 sticky top-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;svg class="w-5 h-5 mr-2 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5-6m0 0L4 5M7 13h10m0 0l1.5 6M17 13l1.5 6"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/svg&gt; Coșul Meu&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="cartItems" class="space-y-3 mb-4 max-h-96 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;p class="text-gray-500 text-center py-8"&gt;Coșul este gol&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="border-t pt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="flex justify-between items-center mb-4"&gt;&lt;span class="font-semibold text-gray-800"&gt;Total:&lt;/span&gt; &lt;span id="totalPrice" class="text-xl font-bold text-orange-600"&gt;0 €&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;&lt;button id="submitOrderBtn" onclick="submitOrder()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 disabled:bg-gray-300 disabled:cursor-not-allowed" disabled&gt; Trimite Comanda &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="text-xs text-gray-500 text-center mt-3 space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="contactInfo"&gt;Pentru asistență, contactați recepția: +49 30 1234 5678&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="serviceHours"&gt;Servicii disponibile: 08:00 - 20:00&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/div&gt;&lt;!-- Success Message --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;div id="successMessage" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-xl p-6 max-w-md w-full text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;h3 id="successTitle" class="text-lg font-semibold text-gray-800 mb-2"&gt;Comandă Confirmată!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;p id="successMessage" class="text-gray-600 mb-4"&gt;Serviciul va ajunge în &lt;strong&gt;10 minute&lt;/strong&gt;! Plata se face automat din cardul bancar folosit la rezervare. În caz contrar, serviciul nu poate fi valid și trebuie plătit la recepție.&lt;/p&gt;&lt;button id="successCloseBtn" onclick="closeSuccessMessage()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg"&gt; Închide &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Configuration and state</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const defaultConfig = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>app_title: "Jade&amp;Jabo Cleaning Services",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>welcome_message: "Bun venit! Vă rugăm să vă autentificați pentru a accesa serviciile de curățenie.",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>contact_info: "Pentru asistență, contactați recepția: +49 30 1234 5678",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>service_hours: "Servicii disponibile: 08:00 - 20:00"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentUser = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let cart = {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isLoading = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentLanguage = 'ro';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Translations</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const translations = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ro: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app_title: "Servicii Curățenie Jade&amp;Jabo",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_message: "Bun venit! Vă rugăm să vă autentificați pentru a accesa serviciile de curățenie.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contact_info: "Pentru asistență, contactați recepția: +49 30 1234 5678",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_hours: "Servicii disponibile: 08:00 - 20:00",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>full_name: "Nume Complet",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reservation_code: "Cod Rezervare",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>login: "Autentificare",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services: "Servicii Curățenie",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cutlery_extra: "Tacâmuri Suplimentare",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cookware: "Vase de Gătit",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services_section: "Servicii de Curățenie",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>my_cart: "Coșul Meu",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total: "Total",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>send_order: "Trimite Comanda",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cart_empty: "Coșul este gol",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>order_confirmed: "Comandă Confirmată!",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_arrives: "Serviciul va ajunge în 10 minute! Plata se face automat din cardul bancar folosit la rezervare.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>close: "Închide",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete: "Șterge",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sending: "Se trimite...",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>free: "(GRATUIT)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance: "Întreținere Anticipată",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance_desc: "Curățenie înainte de 3 zile (regulament)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels: "Set Prosoape",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels_desc: "Set complet prosoape curate",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_guest: "Bun venit",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>forks: "Furculițe",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spoons: "Linguri",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>knives: "Cuțite",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pan: "Tigaie",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pot: "Oală",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_bowl: "Bol Mare",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_bowl: "Bol Mic",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>plates: "Farfurii",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cups: "Căni",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_glasses: "Pahare Mari",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_glasses: "Pahare Mici"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>de: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app_title: "Jade&amp;Jabo Reinigungsservice",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_message: "Willkommen! Bitte authentifizieren Sie sich, um auf die Reinigungsservices zuzugreifen.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contact_info: "Für Unterstützung kontaktieren Sie die Rezeption: +49 30 1234 5678",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_hours: "Services verfügbar: 08:00 - 20:00",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>full_name: "Vollständiger Name",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reservation_code: "Reservierungscode",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>login: "Anmelden",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services: "Reinigungsservices",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cutlery_extra: "Zusätzliches Besteck",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cookware: "Kochgeschirr",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services_section: "Reinigungsservices",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>my_cart: "Mein Warenkorb",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total: "Gesamt",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>send_order: "Bestellung Senden",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cart_empty: "Der Warenkorb ist leer",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>order_confirmed: "Bestellung Bestätigt!",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_arrives: "Der Service kommt in 10 Minuten! Die Zahlung erfolgt automatisch über die bei der Reservierung verwendete Bankkarte.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>close: "Schließen",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete: "Löschen",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sending: "Wird gesendet...",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>free: "(KOSTENLOS)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance: "Vorbeugende Wartung",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance_desc: "Reinigung vor 3 Tagen (Vorschrift)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels: "Handtuch-Set",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels_desc: "Komplettes Set sauberer Handtücher",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_guest: "Willkommen",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>forks: "Gabeln",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spoons: "Löffel",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>knives: "Messer",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pan: "Pfanne",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pot: "Topf",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_bowl: "Große Schüssel",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_bowl: "Kleine Schüssel",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>plates: "Teller",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cups: "Tassen",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_glasses: "Große Gläser",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_glasses: "Kleine Gläser"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>en: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app_title: "Jade&amp;Jabo Cleaning Services",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_message: "Welcome! Please authenticate to access cleaning services.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contact_info: "For assistance, contact reception: +49 30 1234 5678",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_hours: "Services available: 08:00 - 20:00",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>full_name: "Full Name",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reservation_code: "Reservation Code",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>login: "Login",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services: "Cleaning Services",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cutlery_extra: "Additional Cutlery",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cookware: "Cookware",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cleaning_services_section: "Cleaning Services",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>my_cart: "My Cart",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total: "Total",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>send_order: "Send Order",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cart_empty: "Cart is empty",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>order_confirmed: "Order Confirmed!",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>service_arrives: "Service will arrive in 10 minutes! Payment is made automatically from the bank card used for reservation.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>close: "Close",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete: "Delete",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sending: "Sending...",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>free: "(FREE)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance: "Preventive Maintenance",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maintenance_desc: "Cleaning before 3 days (regulation)",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels: "Towel Set",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>towels_desc: "Complete set of clean towels",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>welcome_guest: "Welcome",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>forks: "Forks",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spoons: "Spoons",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>knives: "Knives",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pan: "Pan",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pot: "Pot",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_bowl: "Large Bowl",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_bowl: "Small Bowl",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>plates: "Plates",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cups: "Cups",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>large_glasses: "Large Glasses",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>small_glasses: "Small Glasses"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Prices for services</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const prices = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cutlery: { furculite: 0, linguri: 0, cutite: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cookware: { tigaie: 0, oala: 0, bol_mare: 0, bol_mic: 0, farfurii: 0, cani: 0, pahare_mari: 0, pahare_mici: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cleaning: { intretinere: 30, prosoape: 7 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Data SDK handler</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dataHandler = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onDataChanged(data) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Update UI if needed - for now just log</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.log('Data updated:', data.length, 'orders');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize SDKs</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function initializeApp() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Initialize Data SDK</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const initResult = await window.dataSdk.init(dataHandler);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!initResult.isOk) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error('Failed to initialize data SDK');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Initialize Element SDK</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (window.elementSdk) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await window.elementSdk.init({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>defaultConfig,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onConfigChange: async (config) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>document.getElementById('welcomeMessage').textContent = config.welcome_message || defaultConfig.welcome_message;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>document.getElementById('contactInfo').textContent = config.contact_info || defaultConfig.contact_info;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>document.getElementById('serviceHours').textContent = config.service_hours || defaultConfig.service_hours;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>mapToCapabilities: (config) =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>recolorables: [</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>get: () =&gt; config.primary_color || "#2563eb",</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>set: (value) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>if (window.elementSdk) {</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>window.elementSdk.setConfig({ primary_color: value });</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>borderables: [],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>fontEditable: undefined,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>fontSizeable: undefined</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>mapToEditPanelValues: (config) =&gt; new Map([</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>["app_title", config.app_title || defaultConfig.app_title],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>["welcome_message", config.welcome_message || defaultConfig.welcome_message],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>["contact_info", config.contact_info || defaultConfig.contact_info]</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>])</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error('Failed to initialize app:', error);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Login functionality</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('loginForm').addEventListener('submit', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const guestName = document.getElementById('guestName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reservationCode = document.getElementById('reservationCode').value.trim();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (guestName &amp;&amp; reservationCode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentUser = { name: guestName, code: reservationCode };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const t = translations[currentLanguage];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('guestWelcome').textContent = `${t.welcome_guest}, ${guestName} (${reservationCode})`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('loginScreen').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('mainScreen').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('mainScreen').classList.add('fade-in');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Update main screen language after showing it</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateMainScreenLanguage();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Logout functionality</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('logoutBtn').addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cart = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCartDisplay();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('mainScreen').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loginScreen').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loginForm').reset();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update quantity function</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateQuantity(category, item, change) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const key = `${category}-${item}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentQty = cart[key] ? cart[key].quantity : 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newQty = Math.max(0, currentQty + change);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (newQty === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete cart[key];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cart[key] = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>category,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>item,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: newQty,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>price: prices[category][item],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>total: newQty * prices[category][item]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update display</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`${item}-qty`).textContent = newQty;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCartDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update cart display</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateCartDisplay() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cartItems = document.getElementById('cartItems');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalPrice = document.getElementById('totalPrice');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const submitBtn = document.getElementById('submitOrderBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = translations[currentLanguage];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (Object.keys(cart).length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cartItems.innerHTML = `&lt;p class="text-gray-500 text-center py-8"&gt;${t.cart_empty}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalPrice.textContent = '0 €';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.textContent = t.send_order;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Create item name mapping for translations</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const itemNameMap = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'furculite': t.forks,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'linguri': t.spoons,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'cutite': t.knives,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'tigaie': t.pan,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'oala': t.pot,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'bol_mare': t.large_bowl,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'bol_mic': t.small_bowl,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'farfurii': t.plates,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'cani': t.cups,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'pahare_mari': t.large_glasses,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'pahare_mici': t.small_glasses,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'intretinere': t.maintenance,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'prosoape': t.towels</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let total = 0;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>Object.values(cart).forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total += item.total;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const translatedName = itemNameMap[item.item] || item.item;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="cart-item flex justify-between items-center p-3 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="font-medium text-gray-800"&gt;${translatedName}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm text-gray-600"&gt;${item.quantity} x ${item.price}€&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="font-semibold text-gray-800"&gt;${item.total}€&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="updateQuantity('${item.category}', '${item.item}', -${item.quantity})"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>class="text-xs text-red-600 hover:text-red-800"&gt;${t.delete}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>cartItems.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalPrice.textContent = `${total} €`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isLoading) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.textContent = t.send_order;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Submit order</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function submitOrder() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isLoading || Object.keys(cart).length === 0) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>isLoading = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const submitBtn = document.getElementById('submitOrderBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.textContent = translations[currentLanguage].sending;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Check if Data SDK is available</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!window.dataSdk) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error('Data SDK not available');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Save each cart item as a separate order</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (const item of Object.values(cart)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const orderData = {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>id: `order-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>guest_name: currentUser.name,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>reservation_code: currentUser.code,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>service_type: item.category,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>item_name: item.item,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>quantity: item.quantity,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>price: item.total,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>status: 'pending',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>created_at: new Date().toISOString()</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>};</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const result = await window.dataSdk.create(orderData);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!result.isOk) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>console.error('Failed to save order:', result.error);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>throw new Error(`Failed to save order: ${result.error?.message || 'Unknown error'}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Clear cart and show success</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cart = {};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateCartDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resetQuantities();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showSuccessMessage();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error('Error submitting order:', error);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Remove any existing error messages</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const existingError = document.querySelector('.error-message');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (existingError) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>existingError.remove();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Show error message inline</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const errorDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorDiv.className = 'error-message bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorDiv.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;Eroare la trimiterea comenzii. Vă rugăm să încercați din nou.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const cartContainer = document.querySelector('.lg\\:col-span-1 .bg-white');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (cartContainer) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>cartContainer.insertBefore(errorDiv, document.getElementById('cartItems'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (errorDiv.parentNode) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>errorDiv.remove();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 5000);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isLoading = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.disabled = Object.keys(cart).length === 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.textContent = 'Trimite Comanda';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Reset all quantities to 0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetQuantities() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const items = ['furculite', 'linguri', 'cutite', 'tigaie', 'oala', 'bol_mare', 'bol_mic', 'farfurii', 'cani', 'pahare_mari', 'pahare_mici', 'intretinere', 'prosoape'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const element = document.getElementById(`${item}-qty`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (element) element.textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Show success message</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showSuccessMessage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = translations[currentLanguage];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('successTitle').textContent = t.order_confirmed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('successMessage').textContent = t.service_arrives;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('successCloseBtn').textContent = t.close;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('successMessage').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Close success message</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeSuccessMessage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('successMessage').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Language functions</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setLanguage(lang) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentLanguage = lang;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update language button styles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.language-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.className = 'language-btn flex items-center space-x-2 px-4 py-2 rounded-lg border-2 border-gray-300 bg-white hover:bg-gray-50 transition-all';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const activeBtn = document.getElementById(`${lang}Flag`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>activeBtn.className = 'language-btn flex items-center space-x-2 px-4 py-2 rounded-lg border-2 border-blue-600 bg-blue-50 transition-all';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update all text content</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateLanguage();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateLanguage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = translations[currentLanguage];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update main elements</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('appTitle').textContent = t.app_title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('welcomeMessage').textContent = t.welcome_message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('contactInfo').textContent = t.contact_info;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('serviceHours').textContent = t.service_hours;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update form labels</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const guestNameLabel = document.querySelector('label[for="guestName"]');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (guestNameLabel) guestNameLabel.textContent = t.full_name;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reservationLabel = document.querySelector('label[for="reservationCode"]');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (reservationLabel) reservationLabel.textContent = t.reservation_code;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const loginBtn = document.getElementById('loginBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (loginBtn &amp;&amp; !isLoading) loginBtn.textContent = t.login;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update placeholders</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const guestNameInput = document.getElementById('guestName');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (guestNameInput) guestNameInput.placeholder = `${t.full_name.toLowerCase()}...`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const reservationInput = document.getElementById('reservationCode');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (reservationInput) reservationInput.placeholder = `${t.reservation_code.toLowerCase()}...`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update main screen elements if visible</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!document.getElementById('mainScreen').classList.contains('hidden')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateMainScreenLanguage();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateMainScreenLanguage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = translations[currentLanguage];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update header</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelector('header h1').textContent = t.cleaning_services;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update section titles with proper language-specific content</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sections = document.querySelectorAll('.bg-white.rounded-xl.shadow-sm.p-6 h2');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Cutlery section (first section)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sections[0]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sections[0].innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${t.cutlery_extra} &lt;span class="text-sm text-green-600 font-normal"&gt;${t.free}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Cookware section (second section)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sections[1]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sections[1].innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${t.cookware} &lt;span class="text-sm text-green-600 font-normal"&gt;${t.free}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Cleaning Services section (third section)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sections[2]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sections[2].innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${t.cleaning_services_section}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update cart title</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cartTitle = document.querySelector('.text-orange-600').closest('h2');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (cartTitle) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cartTitle.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="w-5 h-5 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5-6m0 0L4 5M7 13h10m0 0l1.5 6M17 13l1.5 6"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${t.my_cart}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update item labels</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateItemLabels();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update cart and buttons</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCartDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateItemLabels() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const t = translations[currentLanguage];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update cutlery items using direct ID references</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('furculite-label').textContent = t.forks;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('linguri-label').textContent = t.spoons;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('cutite-label').textContent = t.knives;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update cookware items using direct ID references</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('tigaie-label').textContent = t.pan;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('oala-label').textContent = t.pot;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('bol_mare-label').textContent = t.large_bowl;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('bol_mic-label').textContent = t.small_bowl;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('farfurii-label').textContent = t.plates;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('cani-label').textContent = t.cups;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pahare_mari-label').textContent = t.large_glasses;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pahare_mici-label').textContent = t.small_glasses;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update service descriptions - find by specific structure</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const serviceContainers = document.querySelectorAll('.border.border-gray-200.rounded-lg.p-4');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (serviceContainers.length &gt;= 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const maintenanceContainer = serviceContainers[0];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const maintenanceTitle = maintenanceContainer.querySelector('h3');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const maintenanceDesc = maintenanceContainer.querySelector('.text-sm.text-gray-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (maintenanceTitle) maintenanceTitle.textContent = t.maintenance;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (maintenanceDesc) maintenanceDesc.textContent = t.maintenance_desc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (serviceContainers.length &gt;= 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const towelsContainer = serviceContainers[1];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const towelsTitle = towelsContainer.querySelector('h3');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const towelsDesc = towelsContainer.querySelector('.text-sm.text-gray-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (towelsTitle) towelsTitle.textContent = t.towels;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (towelsDesc) towelsDesc.textContent = t.towels_desc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update total label</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalLabel = document.querySelector('.border-t.pt-4 .flex.justify-between span:first-child');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (totalLabel) totalLabel.textContent = t.total + ':';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update submit button if not loading</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const submitBtn = document.getElementById('submitOrderBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (submitBtn &amp;&amp; !isLoading) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.textContent = t.send_order;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize app when page loads</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', initializeApp);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;script&gt;(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99f83a68e477c7db',t:'MTc2MzMwOTEwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&amp;&amp;(document.onreadystatechange=e,c())}}}})();&lt;/script&gt;&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
